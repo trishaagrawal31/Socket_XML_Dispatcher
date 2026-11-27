@@ -5,7 +5,7 @@
 - `ansible/deploy_executor.yml` — Installs Python 3, copies `executor/executor.py` to `/opt/executor/executor.py`, and enables/starts the `xml-executor` systemd service on port `5000`.
 - `controller/dispatcher.py` — Reads `inventory.txt`, packages `.sh` tasks from `tasks/` into XML, and sends them round-robin over TCP sockets.
 - `controller/inventory.txt` — Target executor IPs and ports (`192.168.56.11:5000`, `192.168.56.12:5000`, `192.168.56.13:5000`).
-- `controller/tasks/` — The 6 sample Bash scripts (`get_cores.sh` intentionally includes `nprocs` to demonstrate failed task `stderr` reporting).
+- `controller/tasks/` — The 6 sample Bash scripts for checking system information, including the processor count with `get_cores.sh`.
 - `executor/executor.py` — TCP socket server that parses `<task>` XML, runs the script via `subprocess`, and returns `<response>` XML.
 
 ## Quick Start
