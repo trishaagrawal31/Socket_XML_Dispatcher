@@ -1,0 +1,46 @@
+---
+- name: Deploy and Start XML Executor Service
+  hosts: all
+  become: yes
+  tasks:
+    - name: Ensure Python 3 is installed
+      apt:
+        name: python3
+        state: present
+        update_cache: yes
+
+    - name: Create executor application directory
+      file:
+        path: /opt/executor
+        state: directory
+        mode: '0755'
+
+    - name: Copy executor.py to VM
+      copy:
+        src: ../executor/executor.py
+        dest: /opt/executor/executor.py
+        mode: '0755'
+
+    - name: Create systemd service for executor.py
+      copy:
+        dest: /etc/systemd/system/xml-executor.service
+        content: |
+          [Unit]
+          Description=Socket-Based XML Executor Service
+          After=network.target
+
+          [Service]
+          ExecStart=/usr/bin/python3 /opt/executor/executor.py 5000
+          WorkingDirectory=/opt/executor
+          Restart=always
+          User=root
+
+          [Install]
+          WantedBy=multi-user.target
+
+    - name: Reload systemd and start xml-executor service
+      systemd:
+        name: xml-executor
+        daemon_reload: yes
+        enabled: yes
+        state: restarted
