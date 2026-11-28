@@ -1,0 +1,24 @@
+---
+- name: Deploy and start executor.py
+  hosts: all
+
+  vars:
+    home_dir: "{{ ansible_env.HOME }}"
+
+  tasks:
+    - name: Create ~/executor directory
+      ansible.builtin.file:
+        path: "{{ home_dir }}/executor"
+        state: directory
+        mode: "0755"
+
+    - name: Copy executor.py into ~/executor
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/executor/executor.py"
+        dest: "{{ home_dir }}/executor/executor.py"
+        mode: "0755"
+
+    - name: Start executor.py in the background
+      ansible.builtin.script:
+        cmd: start_executor.sh
+        executable: /bin/bash
