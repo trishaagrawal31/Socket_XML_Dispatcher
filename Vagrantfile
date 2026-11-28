@@ -21,10 +21,4 @@ Vagrant.configure("2") do |config|
     node2.vm.network "private_network", ip: "192.168.56.12"
   end
 
-  # Node3
-  config.vm.define "node3" do |node3|
-    node3.vm.box = "ubuntu/jammy64"
-    node3.vm.hostname = "node3"
-    node3.vm.network "private_network", ip: "192.168.56.13"
-  end
 end

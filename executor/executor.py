@@ -5,8 +5,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 # Configuration
-HOST = '0.0.0.0'
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 5000
+HOST = '192.168.56.11'
+PORT = 5000
 
 
 def parse_task(xml_data):
